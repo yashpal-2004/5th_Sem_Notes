@@ -145,6 +145,7 @@
 .midsem-card.cn .midsem-card-stripe { background: #1e606d; }
 .midsem-card.aml .midsem-card-stripe { background: #365584; }
 .midsem-card.mca .midsem-card-stripe { background: #6d4c3d; }
+.midsem-card.cge .midsem-card-stripe { background: #475569; }
 
 .midsem-header {
     display: flex;

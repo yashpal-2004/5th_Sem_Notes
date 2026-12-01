@@ -271,6 +271,81 @@
     background: rgba(5, 150, 105, 0.1);
     color: #059669;
 }
+.blueprint-tabs {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 0.85rem;
+}
+.blueprint-tab {
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 16px;
+    border: 1px solid var(--border-light, #e2e8f0);
+    background: #ffffff;
+    color: var(--text-muted, #64748b);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.blueprint-tab:hover {
+    color: var(--text-dark, #1c1c1c);
+    border-color: rgba(0, 0, 0, 0.2);
+}
+.blueprint-tab.active {
+    background: var(--text-dark, #1c1c1c);
+    color: #ffffff;
+    border-color: var(--text-dark, #1c1c1c);
+}
+.blueprint-panel {
+    display: none;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+.blueprint-panel.active {
+    display: flex;
+}
+.blueprint-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.blueprint-panel-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-dark, #1c1c1c);
+}
+.blueprint-panel-meta {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(220, 38, 38, 0.08);
+    color: #dc2626;
+    white-space: nowrap;
+}
+.blueprint-panel-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.79rem;
+    line-height: 1.45;
+    color: var(--text-dark, #334155);
+}
+.blueprint-panel-list li {
+    padding: 0.4rem 0.6rem;
+    background: rgba(0, 0, 0, 0.025);
+    border-radius: 6px;
+    border-left: 2.5px solid rgba(0, 0, 0, 0.15);
+}
+.blueprint-panel-list li strong {
+    color: var(--text-dark, #1c1c1c);
+}
 
 .upcoming-contest {
     background-color: rgba(5, 150, 105, 0.05);
@@ -379,14 +454,91 @@
             <p class="hero-description">Access comprehensive notes and lecture materials for every subject, all in one place.</p>
         </div>
         <div class="hero-cards-container">
-            <!-- Separate Card 1: Today's Class & Live Timetable -->
-            <div class="hero-card hero-timetable-card">
+            <!-- Separate Card 1: Today's Class & Live Timetable (Hidden while classes are over; keep for next semester) -->
+            <div class="hero-card hero-timetable-card" style="display: none;">
                 <h3 class="hero-timeline-title">
                     <span class="live-pulse-dot-sm"></span>
                     Today's Class &amp; Schedule
                 </h3>
                 <div id="heroLiveContent">
                     <!-- Populated dynamically by timetable.js -->
+                </div>
+            </div>
+
+            <!-- Separate Card 1 (Active): End-Sem Blueprints -->
+            <div class="hero-card hero-endsem-blueprint-card">
+                <h3 class="hero-timeline-title">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    End-Sem Blueprints
+                </h3>
+                <div class="blueprint-tabs" role="tablist" aria-label="End-Sem Subject Blueprints">
+                    <button type="button" class="blueprint-tab active" data-bp="mca">MCA</button>
+                    <button type="button" class="blueprint-tab" data-bp="cn">CN</button>
+                    <button type="button" class="blueprint-tab" data-bp="dl">DL</button>
+                    <button type="button" class="blueprint-tab" data-bp="aml">AML</button>
+                    <button type="button" class="blueprint-tab" data-bp="cge">CGE</button>
+                </div>
+
+                <div class="blueprint-panel active" data-bp-panel="mca">
+                    <div class="blueprint-panel-header">
+                        <span class="blueprint-panel-title">Modern Computer Architecture</span>
+                        <span class="blueprint-panel-meta">10 Dec</span>
+                    </div>
+                    <ul class="blueprint-panel-list">
+                        <li><strong>Objective:</strong> 20 MCQs (1m each), 4 Puzzles (2m each), 3 Match (4m each).</li>
+                        <li><strong>Coding:</strong> 2 questions (10m each) or 4 questions (5m each).</li>
+                        <li><strong>Subjective (8 &times; 5m):</strong> Diagrams, draw &amp; explain circuits, &ldquo;why this happens&rdquo;, scenario-based, flip-flops &amp; latches.</li>
+                    </ul>
+                </div>
+
+                <div class="blueprint-panel" data-bp-panel="cn">
+                    <div class="blueprint-panel-header">
+                        <span class="blueprint-panel-title">Computer Networks</span>
+                        <span class="blueprint-panel-meta">14 Dec</span>
+                    </div>
+                    <ul class="blueprint-panel-list">
+                        <li><strong>Objective (40%):</strong> MCQs and puzzle-based questions.</li>
+                        <li><strong>Subjective (60%):</strong> 5 scenario-based and diagram questions.</li>
+                    </ul>
+                </div>
+
+                <div class="blueprint-panel" data-bp-panel="dl">
+                    <div class="blueprint-panel-header">
+                        <span class="blueprint-panel-title">Deep Learning</span>
+                        <span class="blueprint-panel-meta">16 Dec</span>
+                    </div>
+                    <ul class="blueprint-panel-list">
+                        <li><strong>Coding (60%):</strong> 4 coding questions (2-hour duration).</li>
+                        <li><strong>Theory &amp; Obj (40%):</strong> MCQ, puzzle, one-liner, short &amp; long answers.</li>
+                    </ul>
+                </div>
+
+                <div class="blueprint-panel" data-bp-panel="aml">
+                    <div class="blueprint-panel-header">
+                        <span class="blueprint-panel-title">Advanced Machine Learning</span>
+                        <span class="blueprint-panel-meta">18 Dec &bull; 100m</span>
+                    </div>
+                    <ul class="blueprint-panel-list">
+                        <li><strong>Formats:</strong> Derivations, coding, code snippets, MCQ, match, numericals, subjective &amp; comprehension.</li>
+                        <li><strong>Prep Focus:</strong> Study all <strong>23 worksheets</strong> thoroughly.</li>
+                    </ul>
+                </div>
+
+                <div class="blueprint-panel" data-bp-panel="cge">
+                    <div class="blueprint-panel-header">
+                        <span class="blueprint-panel-title">Corporate Governance &amp; Ethics</span>
+                        <span class="blueprint-panel-meta">22 Dec &bull; 40m</span>
+                    </div>
+                    <ul class="blueprint-panel-list">
+                        <li><strong>Sec A:</strong> MCQ, very short, fill-ups (2m each, 5 out of 6).</li>
+                        <li><strong>Sec B:</strong> Short answers &amp; hypothetical case study.</li>
+                        <li><strong>Sec C:</strong> Long answers (3, 4m each) &mdash; e.g. GoMechanic case.</li>
+                    </ul>
+                </div>
+
+                <div class="hero-live-footer-row" style="margin-top: auto; padding-top: 0.75rem;">
+                    <a href="evaluation-criteria.html#endsem-blueprints" class="hero-view-all-link">Full End-Sem Blueprints &rarr;</a>
+                    <span class="hero-live-clock">5 Subjects</span>
                 </div>
             </div>
 
@@ -455,35 +607,35 @@
                         </div>
                         <span class="hero-timeline-date other">09 Dec</span>
                     </div>
-                    <div class="hero-timeline-item" data-date="2026-12-10" data-holiday-after="3">
+                    <div class="hero-timeline-item" data-date="2026-12-10" data-holiday-after="3" title="MCA End Sem: Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-mca'" style="cursor: pointer;">
                         <div class="endsem-item-left">
                             <span class="endsem-pill">End Sem</span>
                             <span class="hero-timeline-name mca">Modern Computer Architecture</span>
                         </div>
                         <span class="hero-timeline-date mca">10 Dec</span>
                     </div>
-                    <div class="hero-timeline-item" data-date="2026-12-14" data-holiday-after="1">
+                    <div class="hero-timeline-item" data-date="2026-12-14" data-holiday-after="1" title="CN End Sem: Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-cn'" style="cursor: pointer;">
                         <div class="endsem-item-left">
                             <span class="endsem-pill">End Sem</span>
                             <span class="hero-timeline-name cn">Computer Networks</span>
                         </div>
                         <span class="hero-timeline-date cn">14 Dec</span>
                     </div>
-                    <div class="hero-timeline-item" data-date="2026-12-16" data-holiday-after="1">
+                    <div class="hero-timeline-item" data-date="2026-12-16" data-holiday-after="1" title="DL End Sem: Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-dl'" style="cursor: pointer;">
                         <div class="endsem-item-left">
                             <span class="endsem-pill">End Sem</span>
                             <span class="hero-timeline-name dl">Deep Learning</span>
                         </div>
                         <span class="hero-timeline-date dl">16 Dec</span>
                     </div>
-                    <div class="hero-timeline-item" data-date="2026-12-18" data-holiday-after="3">
+                    <div class="hero-timeline-item" data-date="2026-12-18" data-holiday-after="3" title="AML End Sem: Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-aml'" style="cursor: pointer;">
                         <div class="endsem-item-left">
                             <span class="endsem-pill">End Sem</span>
                             <span class="hero-timeline-name aml">Advanced Machine Learning</span>
                         </div>
                         <span class="hero-timeline-date aml">18 Dec</span>
                     </div>
-                    <div class="hero-timeline-item" data-date="2026-12-22">
+                    <div class="hero-timeline-item" data-date="2026-12-22" title="CGE End Sem: Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-cge'" style="cursor: pointer;">
                         <div class="endsem-item-left">
                             <span class="endsem-pill">End Sem</span>
                             <span class="hero-timeline-name other">Corporate Governance &amp; Ethics</span>
@@ -813,6 +965,17 @@
             });
 
             updateTimeline();
+
+            // End-Sem Blueprint tab switching
+            document.querySelectorAll('.blueprint-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.getAttribute('data-bp');
+                    document.querySelectorAll('.blueprint-tab').forEach(t => t.classList.toggle('active', t === tab));
+                    document.querySelectorAll('.blueprint-panel').forEach(p => {
+                        p.classList.toggle('active', p.getAttribute('data-bp-panel') === target);
+                    });
+                });
+            });
         });
     </script>
     <script src="js/handbook-builder.js"></script>
