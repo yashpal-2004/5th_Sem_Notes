@@ -41,6 +41,67 @@
     border: 1px solid rgba(124, 58, 237, 0.22);
 }
 
+/* Lecture Archive / Unarchive & Empty State */
+.card-action-btn.archive-btn {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.card-action-btn.archive-btn:hover {
+    background: #b45309;
+    color: #ffffff;
+    border-color: #b45309;
+}
+
+.card-action-btn.unarchive-btn {
+    width: auto;
+    padding: 0 10px;
+    gap: 5px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    background: rgba(5, 150, 105, 0.1);
+    color: #059669;
+    border-color: rgba(5, 150, 105, 0.25);
+}
+
+.card-action-btn.unarchive-btn:hover {
+    background: #059669;
+    color: #ffffff;
+    border-color: #059669;
+    transform: translateY(-1px);
+}
+
+.lectures-empty-state {
+    display: none;
+    text-align: center;
+    padding: 3.5rem 1.5rem;
+    border: 1px dashed rgba(19, 34, 25, 0.18);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+.lectures-empty-state.visible {
+    display: block;
+}
+
+.lectures-empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 0.45rem;
+}
+
+.lectures-empty-state p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
 .midsem-blueprint-section {
     padding: 3.5rem 2rem;
     max-width: 1400px;

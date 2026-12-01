@@ -59,6 +59,7 @@
                     <button class="status-pill active" onclick="filterLectures('all')">All <span class="pill-count" id="countAll">14</span></button>
                     <button class="status-pill" onclick="filterLectures('completed')">Completed <span class="pill-count" id="countCompleted">0</span></button>
                     <button class="status-pill" onclick="filterLectures('pending')">Pending <span class="pill-count" id="countPending">14</span></button>
+                    <button class="status-pill" onclick="filterLectures('archived')">Archived <span class="pill-count" id="countArchived">0</span></button>
                 </div>
                 <div class="bulk-actions">
                     <button class="bulk-btn" onclick="openAllNotes()" title="Open all 14 HTML Lecture Notes in separate tabs">
@@ -499,6 +500,10 @@
             <div class="lectures-phase-divider post-divider" data-phase="post">
                 <span class="lectures-phase-pill post">Post Mid-Sem</span>
             </div>
+            <div class="lectures-empty-state" id="lecturesEmptyState" aria-live="polite">
+                <h3 id="emptyStateTitle">No lectures found</h3>
+                <p id="emptyStateDesc"></p>
+            </div>
         </div>
     </section>
 
@@ -516,119 +521,28 @@
     </footer>
 
     <script type="module">
-        import { listenChecklistProgress, setChecklistProgress } from '../js/firebase-service.js';
+        import { initLectureDashboard } from '../js/lecture-dashboard.js';
 
-        let checklistState = {};
+        initLectureDashboard({ archiveStorageKey: 'nst-mca-archived-lectures' });
 
-        document.addEventListener('DOMContentLoaded', () => {
-            // Listen for Realtime Firebase Checklist Updates
-            listenChecklistProgress((data) => {
-                checklistState = data;
-                renderUI();
-            });
-
-            window.toggleComplete = toggleComplete;
-            window.openAllNotes = openAllNotes;
-            window.openAllPDFs = openAllPDFs;
-            window.openAllShortNotes = openAllShortNotes;
-        });
-
-        function renderUI() {
-            document.querySelectorAll('.lecture-card').forEach(card => {
-                const id = card.getAttribute('data-lecture-id');
-                if (checklistState[id] === true || localStorage.getItem('nst-completed-' + id) === 'true') {
-                    card.classList.add('completed');
-                } else {
-                    card.classList.remove('completed');
-                }
-            });
-            updateProgress();
-        }
-
-        async function toggleComplete(event, id) {
-            event.preventDefault();
-            event.stopPropagation();
-            const card = document.querySelector(`.lecture-card[data-lecture-id="${id}"]`);
-            const isCompleted = !card.classList.contains('completed');
-            
-            // Update local and Firebase
-            localStorage.setItem('nst-completed-' + id, isCompleted);
-            card.classList.toggle('completed', isCompleted);
-            updateProgress();
-            
-            await setChecklistProgress(id, isCompleted);
-        }
-
-        let currentStatusFilter = 'all';
-
-        function filterLectures(status) {
-            currentStatusFilter = status;
-            document.querySelectorAll('#statusFilterBar .status-pill').forEach(btn => {
-                const isMatch = btn.getAttribute('onclick').includes(`'${status}'`);
-                btn.classList.toggle('active', isMatch);
-            });
-            applyFilter();
-        }
-        window.filterLectures = filterLectures;
-
-        function applyFilter() {
-            document.querySelectorAll('.lecture-card').forEach(card => {
-                const isCompleted = card.classList.contains('completed');
-                if (currentStatusFilter === 'all') {
-                    card.style.display = '';
-                } else if (currentStatusFilter === 'completed') {
-                    card.style.display = isCompleted ? '' : 'none';
-                } else if (currentStatusFilter === 'pending') {
-                    card.style.display = !isCompleted ? '' : 'none';
-                }
-            });
-        }
-
-        function updateProgress() {
-            const cards = document.querySelectorAll('.lecture-card');
-            const totalLectures = cards.length;
-            const completed = document.querySelectorAll('.lecture-card.completed').length;
-            const remaining = totalLectures - completed;
-
-            // Update Pill Counts
-            const cAll = document.getElementById('countAll');
-            const cComp = document.getElementById('countCompleted');
-            const cPend = document.getElementById('countPending');
-            if (cAll) cAll.innerText = totalLectures;
-            if (cComp) cComp.innerText = completed;
-            if (cPend) cPend.innerText = remaining;
-
-            // Re-apply filter on progress change
-            applyFilter();
-
-            // Update Navbar Stats Badge
-            const navStats = document.querySelector('.nav-stats');
-            if (navStats) {
-                const remainingText = remaining === 0 
-                    ? `<span style="color:#059669;font-weight:700;">Completed</span>`
-                    : `<span style="color:#d97706;font-weight:700;">${remaining} Left</span>`;
-                navStats.innerHTML = `${totalLectures} Lectures &bull; ${completed} Done &bull; ${remainingText}`;
-            }
-        }
-
-        function openAllNotes() {
+        window.openAllNotes = function openAllNotes() {
             for (let i = 1; i <= 14; i++) {
                 const num = String(i).padStart(2, '0');
                 window.open(`lectures/lecture-${num}.html`, '_blank');
             }
-        }
+        };
 
-        function openAllPDFs() {
+        window.openAllPDFs = function openAllPDFs() {
             for (let i = 1; i <= 14; i++) {
                 window.open(`pdfs/${i}.pdf`, '_blank');
             }
-        }
+        };
 
-        function openAllShortNotes() {
+        window.openAllShortNotes = function openAllShortNotes() {
             for (let i = 1; i <= 14; i++) {
                 window.open(`images/${i}.png`, '_blank');
             }
-        }
+        };
     </script>
     <script src="../js/pdf-lib.min.js"></script>
     <script src="../js/handbook-builder.js"></script>
