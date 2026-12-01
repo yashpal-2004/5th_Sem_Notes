@@ -1,5 +1,46 @@
 /* Mid-Semester Examination Blueprint Styling */
 
+.lectures-phase-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0.25rem 0 1.25rem;
+}
+
+.lectures-phase-divider.post-divider {
+    margin-top: 2.5rem;
+}
+
+.lectures-phase-divider::before,
+.lectures-phase-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-light, rgba(0, 0, 0, 0.1));
+}
+
+.lectures-phase-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.lectures-phase-pill.pre {
+    background: rgba(19, 34, 25, 0.06);
+    color: var(--text-dark, #132219);
+    border: 1px solid var(--border-light, rgba(19, 34, 25, 0.12));
+}
+
+.lectures-phase-pill.post {
+    background: rgba(124, 58, 237, 0.08);
+    color: #6d28d9;
+    border: 1px solid rgba(124, 58, 237, 0.22);
+}
+
 .midsem-blueprint-section {
     padding: 3.5rem 2rem;
     max-width: 1400px;

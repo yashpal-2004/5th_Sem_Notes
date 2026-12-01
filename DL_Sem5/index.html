@@ -133,6 +133,10 @@
             </div>
             -->
 
+            <div class="lectures-phase-divider" data-phase="pre">
+                <span class="lectures-phase-pill pre">Mid-Sem Syllabus &bull; L01 &ndash; L11</span>
+            </div>
+
             <div class="lectures-grid">
 
                 <!-- Lecture 01 -->
@@ -435,6 +439,14 @@
 
                 </div>
 
+            </div>
+
+            <div class="lectures-phase-divider post-divider" data-phase="post">
+                <span class="lectures-phase-pill post">Post Mid-Sem &bull; L12 &ndash; L13</span>
+            </div>
+
+            <div class="lectures-grid">
+
                 <!-- Lecture 12 -->
                 <div class="lecture-card" data-lecture-id="dl-l12" onclick="window.location.href='lectures/lecture-12.html'">
                     <div class="lecture-card-top">
@@ -664,6 +676,16 @@
 
                 card.style.display = shouldShow ? '' : 'none';
                 if (shouldShow) visibleCount++;
+            });
+
+            // Hide phase dividers whose following lectures-grid has no visible cards
+            document.querySelectorAll('.lectures-phase-divider').forEach(divider => {
+                const grid = divider.nextElementSibling;
+                if (grid && grid.classList.contains('lectures-grid')) {
+                    const hasVisible = Array.from(grid.querySelectorAll('.lecture-card')).some(c => c.style.display !== 'none');
+                    divider.style.display = hasVisible ? '' : 'none';
+                    grid.style.display = hasVisible ? '' : 'none';
+                }
             });
 
             const emptyEl = document.getElementById('lecturesEmptyState');
