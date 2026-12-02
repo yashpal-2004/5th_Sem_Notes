@@ -371,6 +371,17 @@
     margin-left: 6px;
     vertical-align: middle;
 }
+.prep-countdown-sub {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: #059669;
+    font-variant-numeric: tabular-nums;
+    margin-top: 1px;
+}
+.prep-plan-row:not(.prep-row-active) .prep-countdown-sub {
+    color: var(--text-muted, #64748b);
+}
 
 .upcoming-contest {
     background-color: rgba(5, 150, 105, 0.05);
@@ -1098,7 +1109,10 @@
 
                 tickExamCountdowns();
                 if (!countdownTimerId) {
-                    countdownTimerId = setInterval(tickExamCountdowns, 1000);
+                    countdownTimerId = setInterval(() => {
+                        tickExamCountdowns();
+                        tickPrepPlanCountdowns();
+                    }, 1000);
                 }
             }
 
@@ -1110,36 +1124,68 @@
 
             updateTimeline();
 
-            function updatePrepPlan() {
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
+            function getPrepDeadline(row) {
+                const [y, m, d] = row.getAttribute('data-completion-date').split('-').map(Number);
+                return new Date(y, m - 1, d, 23, 59, 59, 999);
+            }
 
+            function updatePrepPlan() {
+                const now = new Date();
                 const rows = Array.from(document.querySelectorAll('.prep-plan-row[data-completion-date]'));
                 let foundActive = false;
 
                 rows.forEach(row => {
                     row.classList.remove('prep-row-active', 'prep-row-done');
-                    row.querySelectorAll('.prep-active-badge').forEach(b => b.remove());
+                    row.querySelectorAll('.prep-active-badge, .prep-countdown-sub').forEach(b => b.remove());
 
-                    const dateStr = row.getAttribute('data-completion-date');
-                    const [y, m, d] = dateStr.split('-').map(Number);
-                    const targetDate = new Date(y, m - 1, d);
-                    targetDate.setHours(0, 0, 0, 0);
+                    const deadline = getPrepDeadline(row);
 
-                    if (targetDate < today) {
+                    if (now > deadline) {
                         row.classList.add('prep-row-done');
-                    } else if (!foundActive) {
-                        foundActive = true;
-                        row.classList.add('prep-row-active');
-                        const firstCell = row.querySelector('td');
-                        if (firstCell) {
-                            const badge = document.createElement('span');
-                            badge.className = 'prep-active-badge';
-                            badge.textContent = 'Active';
-                            firstCell.appendChild(badge);
+                    } else {
+                        if (!foundActive) {
+                            foundActive = true;
+                            row.classList.add('prep-row-active');
+                            const firstCell = row.querySelector('td');
+                            if (firstCell) {
+                                const badge = document.createElement('span');
+                                badge.className = 'prep-active-badge';
+                                badge.textContent = 'Active';
+                                firstCell.appendChild(badge);
+                            }
+                        }
+                        const dateCell = row.querySelectorAll('td')[1];
+                        if (dateCell) {
+                            const sub = document.createElement('span');
+                            sub.className = 'prep-countdown-sub';
+                            dateCell.appendChild(sub);
                         }
                     }
                 });
+
+                tickPrepPlanCountdowns();
+            }
+
+            function tickPrepPlanCountdowns() {
+                const now = new Date();
+                let needsRebuild = false;
+
+                document.querySelectorAll('.prep-plan-row[data-completion-date]').forEach(row => {
+                    if (row.classList.contains('prep-row-done')) return;
+                    const sub = row.querySelector('.prep-countdown-sub');
+                    if (!sub) return;
+
+                    const deadline = getPrepDeadline(row);
+                    if (now > deadline) {
+                        needsRebuild = true;
+                        return;
+                    }
+                    sub.textContent = formatCountdown(deadline - now) + ' left';
+                });
+
+                if (needsRebuild) {
+                    updatePrepPlan();
+                }
             }
             updatePrepPlan();
 

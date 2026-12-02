@@ -125,6 +125,19 @@
     vertical-align: middle;
 }
 
+.prep-countdown-sub {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #059669;
+    font-variant-numeric: tabular-nums;
+    margin-left: 8px;
+}
+
+.prep-plan-row:not(.prep-row-active) .prep-countdown-sub {
+    color: var(--text-muted, #64748b);
+}
+
 .midsem-blueprint-section {
     padding: 3.5rem 2rem;
     max-width: 1400px;

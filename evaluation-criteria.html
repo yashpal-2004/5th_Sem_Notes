@@ -1210,29 +1210,69 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            let foundActive = false;
+            function formatPrepCountdown(ms) {
+                const totalSec = Math.max(0, Math.floor(ms / 1000));
+                const days = Math.floor(totalSec / 86400);
+                const hours = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, '0');
+                const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+                const secs = String(totalSec % 60).padStart(2, '0');
+                return days > 0 ? `${days}d ${hours}h ${mins}m ${secs}s` : `${hours}h ${mins}m ${secs}s`;
+            }
 
-            document.querySelectorAll('.prep-plan-row[data-completion-date]').forEach(row => {
-                const [y, m, d] = row.getAttribute('data-completion-date').split('-').map(Number);
-                const targetDate = new Date(y, m - 1, d);
-                targetDate.setHours(0, 0, 0, 0);
+            function renderPrepRows() {
+                const now = new Date();
+                let foundActive = false;
 
-                if (targetDate < today) {
-                    row.classList.add('prep-row-done');
-                } else if (!foundActive) {
-                    foundActive = true;
-                    row.classList.add('prep-row-active');
-                    const firstCell = row.querySelector('td');
-                    if (firstCell) {
-                        const badge = document.createElement('span');
-                        badge.className = 'prep-active-badge';
-                        badge.textContent = 'Active';
-                        firstCell.appendChild(badge);
+                document.querySelectorAll('.prep-plan-row[data-completion-date]').forEach(row => {
+                    row.classList.remove('prep-row-active', 'prep-row-done');
+                    row.querySelectorAll('.prep-active-badge, .prep-countdown-sub').forEach(b => b.remove());
+
+                    const [y, m, d] = row.getAttribute('data-completion-date').split('-').map(Number);
+                    const deadline = new Date(y, m - 1, d, 23, 59, 59, 999);
+
+                    if (now > deadline) {
+                        row.classList.add('prep-row-done');
+                    } else {
+                        if (!foundActive) {
+                            foundActive = true;
+                            row.classList.add('prep-row-active');
+                            const firstCell = row.querySelector('td');
+                            if (firstCell) {
+                                const badge = document.createElement('span');
+                                badge.className = 'prep-active-badge';
+                                badge.textContent = 'Active';
+                                firstCell.appendChild(badge);
+                            }
+                        }
+                        const dateCell = row.querySelectorAll('td')[1];
+                        if (dateCell) {
+                            const sub = document.createElement('span');
+                            sub.className = 'prep-countdown-sub';
+                            sub.textContent = formatPrepCountdown(deadline - now) + ' left';
+                            dateCell.appendChild(sub);
+                        }
                     }
-                }
-            });
+                });
+            }
+
+            renderPrepRows();
+            setInterval(() => {
+                const now = new Date();
+                let needsRebuild = false;
+                document.querySelectorAll('.prep-plan-row[data-completion-date]').forEach(row => {
+                    if (row.classList.contains('prep-row-done')) return;
+                    const sub = row.querySelector('.prep-countdown-sub');
+                    if (!sub) return;
+                    const [y, m, d] = row.getAttribute('data-completion-date').split('-').map(Number);
+                    const deadline = new Date(y, m - 1, d, 23, 59, 59, 999);
+                    if (now > deadline) {
+                        needsRebuild = true;
+                    } else {
+                        sub.textContent = formatPrepCountdown(deadline - now) + ' left';
+                    }
+                });
+                if (needsRebuild) renderPrepRows();
+            }, 1000);
         });
     </script>
 </body>
