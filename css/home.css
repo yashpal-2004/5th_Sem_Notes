@@ -15,6 +15,11 @@
     box-sizing: border-box;
 }
 
+html, body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     background-color: var(--bg-beige);
@@ -93,6 +98,14 @@ nav {
     background: rgba(19, 34, 25, 0.035);
     border: 1px solid rgba(19, 34, 25, 0.06);
     border-radius: 30px;
+    min-width: 0;
+    flex-shrink: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.nav-menu::-webkit-scrollbar {
+    display: none;
 }
 
 .nav-menu li {

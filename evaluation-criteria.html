@@ -267,32 +267,32 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr style="border-bottom: 1px solid var(--border-light);">
+                        <tr class="prep-plan-row" data-completion-date="2026-11-29" style="border-bottom: 1px solid var(--border-light);">
                             <td style="padding: 0.65rem 0.75rem; font-weight: 700; color: #6d4c3d;">MCA</td>
                             <td style="padding: 0.65rem 0.75rem;">29 November</td>
                             <td style="padding: 0.65rem 0.75rem; text-align: right; font-weight: 600;">3 days</td>
                         </tr>
-                        <tr style="border-bottom: 1px solid var(--border-light);">
+                        <tr class="prep-plan-row" data-completion-date="2026-12-02" style="border-bottom: 1px solid var(--border-light);">
                             <td style="padding: 0.65rem 0.75rem; font-weight: 700; color: #2e593f;">DL</td>
                             <td style="padding: 0.65rem 0.75rem;">2 December</td>
                             <td style="padding: 0.65rem 0.75rem; text-align: right; font-weight: 600;">3 days</td>
                         </tr>
-                        <tr style="border-bottom: 1px solid var(--border-light);">
+                        <tr class="prep-plan-row" data-completion-date="2026-12-05" style="border-bottom: 1px solid var(--border-light);">
                             <td style="padding: 0.65rem 0.75rem; font-weight: 700; color: #365584;">AML</td>
                             <td style="padding: 0.65rem 0.75rem;">5 December</td>
                             <td style="padding: 0.65rem 0.75rem; text-align: right; font-weight: 600;">2 days</td>
                         </tr>
-                        <tr style="border-bottom: 1px solid var(--border-light);">
+                        <tr class="prep-plan-row" data-completion-date="2026-12-07" style="border-bottom: 1px solid var(--border-light);">
                             <td style="padding: 0.65rem 0.75rem; font-weight: 700; color: #1e606d;">CN</td>
                             <td style="padding: 0.65rem 0.75rem;">7 December</td>
                             <td style="padding: 0.65rem 0.75rem; text-align: right; font-weight: 600;">1 day</td>
                         </tr>
-                        <tr style="border-bottom: 1px solid var(--border-light);">
+                        <tr class="prep-plan-row" data-completion-date="2026-12-08" style="border-bottom: 1px solid var(--border-light);">
                             <td style="padding: 0.65rem 0.75rem; font-weight: 700; color: #475569;">SBG</td>
                             <td style="padding: 0.65rem 0.75rem;">8 December</td>
                             <td style="padding: 0.65rem 0.75rem; text-align: right; font-weight: 600;">1 day</td>
                         </tr>
-                        <tr>
+                        <tr class="prep-plan-row" data-completion-date="2026-12-21">
                             <td style="padding: 0.65rem 0.75rem; font-weight: 700; color: #475569;">CGE</td>
                             <td style="padding: 0.65rem 0.75rem;">21 December</td>
                             <td style="padding: 0.65rem 0.75rem; text-align: right; font-weight: 600;">3 days</td>
@@ -1208,6 +1208,32 @@
             currentLoadedPdf = file;
             container.scrollIntoView({ behavior: 'smooth' });
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            let foundActive = false;
+
+            document.querySelectorAll('.prep-plan-row[data-completion-date]').forEach(row => {
+                const [y, m, d] = row.getAttribute('data-completion-date').split('-').map(Number);
+                const targetDate = new Date(y, m - 1, d);
+                targetDate.setHours(0, 0, 0, 0);
+
+                if (targetDate < today) {
+                    row.classList.add('prep-row-done');
+                } else if (!foundActive) {
+                    foundActive = true;
+                    row.classList.add('prep-row-active');
+                    const firstCell = row.querySelector('td');
+                    if (firstCell) {
+                        const badge = document.createElement('span');
+                        badge.className = 'prep-active-badge';
+                        badge.textContent = 'Active';
+                        firstCell.appendChild(badge);
+                    }
+                }
+            });
+        });
     </script>
 </body>
 </html>

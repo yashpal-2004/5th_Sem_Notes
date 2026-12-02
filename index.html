@@ -75,21 +75,24 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 2.5rem;
+    gap: 2rem;
     max-width: 1440px;
     margin: 0 auto;
-    padding: 5rem 3rem;
+    padding: 4.5rem 2rem;
     width: 100%;
 }
 .hero-left {
     flex: 1;
-    min-width: 280px;
-    max-width: 440px;
+    min-width: 220px;
+    max-width: 310px;
     padding-top: 0.5rem;
+}
+.hero-left .hero-title {
+    font-size: clamp(2.5rem, 3.6vw, 3.8rem);
 }
 .hero-cards-container {
     display: grid;
-    grid-template-columns: repeat(2, minmax(320px, 395px));
+    grid-template-columns: repeat(2, minmax(340px, 410px));
     gap: 1.5rem;
     align-items: stretch;
     flex-shrink: 0;
@@ -102,6 +105,7 @@
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 .hero-card, .hero-today-list, .hero-timeline-list {
     scrollbar-width: none;
@@ -258,6 +262,7 @@
     white-space: nowrap;
     background: rgba(0,0,0,0.05);
     color: var(--text-muted, #8a9099);
+    font-variant-numeric: tabular-nums;
 }
 .days-remaining-badge.urgent {
     background: rgba(220, 38, 38, 0.1);
@@ -345,6 +350,26 @@
 }
 .blueprint-panel-list li strong {
     color: var(--text-dark, #1c1c1c);
+}
+.prep-plan-row.prep-row-done {
+    opacity: 0.42;
+}
+.prep-plan-row.prep-row-active {
+    background: rgba(5, 150, 105, 0.08);
+    box-shadow: inset 3px 0 0 #059669;
+}
+.prep-active-badge {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #059669;
+    color: #ffffff;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-left: 6px;
+    vertical-align: middle;
 }
 
 .upcoming-contest {
@@ -567,33 +592,33 @@
                                 <th style="padding:5px 6px; text-align:right;">Days Allotted</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr style="border-bottom:1px dashed rgba(0,0,0,0.06);">
+                        <tbody id="heroPrepPlanBody">
+                            <tr class="prep-plan-row" data-completion-date="2026-11-29" style="border-bottom:1px dashed rgba(0,0,0,0.06);">
                                 <td style="padding:5px 6px; font-weight:700; color:#d97706;">MCA</td>
                                 <td style="padding:5px 6px;">29 November</td>
                                 <td style="padding:5px 6px; text-align:right; font-weight:600;">3 days</td>
                             </tr>
-                            <tr style="border-bottom:1px dashed rgba(0,0,0,0.06);">
+                            <tr class="prep-plan-row" data-completion-date="2026-12-02" style="border-bottom:1px dashed rgba(0,0,0,0.06);">
                                 <td style="padding:5px 6px; font-weight:700; color:#059669;">DL</td>
                                 <td style="padding:5px 6px;">2 December</td>
                                 <td style="padding:5px 6px; text-align:right; font-weight:600;">3 days</td>
                             </tr>
-                            <tr style="border-bottom:1px dashed rgba(0,0,0,0.06);">
+                            <tr class="prep-plan-row" data-completion-date="2026-12-05" style="border-bottom:1px dashed rgba(0,0,0,0.06);">
                                 <td style="padding:5px 6px; font-weight:700; color:#7c3aed;">AML</td>
                                 <td style="padding:5px 6px;">5 December</td>
                                 <td style="padding:5px 6px; text-align:right; font-weight:600;">2 days</td>
                             </tr>
-                            <tr style="border-bottom:1px dashed rgba(0,0,0,0.06);">
+                            <tr class="prep-plan-row" data-completion-date="2026-12-07" style="border-bottom:1px dashed rgba(0,0,0,0.06);">
                                 <td style="padding:5px 6px; font-weight:700; color:#0284c7;">CN</td>
                                 <td style="padding:5px 6px;">7 December</td>
                                 <td style="padding:5px 6px; text-align:right; font-weight:600;">1 day</td>
                             </tr>
-                            <tr style="border-bottom:1px dashed rgba(0,0,0,0.06);">
+                            <tr class="prep-plan-row" data-completion-date="2026-12-08" style="border-bottom:1px dashed rgba(0,0,0,0.06);">
                                 <td style="padding:5px 6px; font-weight:700; color:#64748b;">SBG</td>
                                 <td style="padding:5px 6px;">8 December</td>
                                 <td style="padding:5px 6px; text-align:right; font-weight:600;">1 day</td>
                             </tr>
-                            <tr>
+                            <tr class="prep-plan-row" data-completion-date="2026-12-21">
                                 <td style="padding:5px 6px; font-weight:700; color:#64748b;">CGE</td>
                                 <td style="padding:5px 6px;">21 December</td>
                                 <td style="padding:5px 6px; text-align:right; font-weight:600;">3 days</td>
@@ -666,42 +691,42 @@
                     </div>
 
                     <!-- End Semester Exams -->
-                    <div class="hero-timeline-item" data-date="2026-12-09" title="SBG End Sem: Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-sbg'" style="cursor: pointer;">
+                    <div class="hero-timeline-item" data-date="2026-12-09" data-start="10:00" data-end="13:00" title="SBG End Sem (10 AM - 1 PM): Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-sbg'" style="cursor: pointer;">
                         <div class="endsem-item-left">
                             <span class="endsem-pill">End Sem</span>
                             <span class="hero-timeline-name other">Strategies for Business Growth</span>
                         </div>
                         <span class="hero-timeline-date other">09 Dec</span>
                     </div>
-                    <div class="hero-timeline-item" data-date="2026-12-10" data-holiday-after="3" title="MCA End Sem: Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-mca'" style="cursor: pointer;">
+                    <div class="hero-timeline-item" data-date="2026-12-10" data-start="10:00" data-end="13:00" data-holiday-after="3" title="MCA End Sem (10 AM - 1 PM): Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-mca'" style="cursor: pointer;">
                         <div class="endsem-item-left">
                             <span class="endsem-pill">End Sem</span>
                             <span class="hero-timeline-name mca">Modern Computer Architecture</span>
                         </div>
                         <span class="hero-timeline-date mca">10 Dec</span>
                     </div>
-                    <div class="hero-timeline-item" data-date="2026-12-14" data-holiday-after="1" title="CN End Sem: Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-cn'" style="cursor: pointer;">
+                    <div class="hero-timeline-item" data-date="2026-12-14" data-start="10:00" data-end="13:00" data-holiday-after="1" title="CN End Sem (10 AM - 1 PM): Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-cn'" style="cursor: pointer;">
                         <div class="endsem-item-left">
                             <span class="endsem-pill">End Sem</span>
                             <span class="hero-timeline-name cn">Computer Networks</span>
                         </div>
                         <span class="hero-timeline-date cn">14 Dec</span>
                     </div>
-                    <div class="hero-timeline-item" data-date="2026-12-16" data-holiday-after="1" title="DL End Sem: Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-dl'" style="cursor: pointer;">
+                    <div class="hero-timeline-item" data-date="2026-12-16" data-start="10:00" data-end="13:00" data-holiday-after="1" title="DL End Sem (10 AM - 1 PM): Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-dl'" style="cursor: pointer;">
                         <div class="endsem-item-left">
                             <span class="endsem-pill">End Sem</span>
                             <span class="hero-timeline-name dl">Deep Learning</span>
                         </div>
                         <span class="hero-timeline-date dl">16 Dec</span>
                     </div>
-                    <div class="hero-timeline-item" data-date="2026-12-18" data-holiday-after="3" title="AML End Sem: Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-aml'" style="cursor: pointer;">
+                    <div class="hero-timeline-item" data-date="2026-12-18" data-start="10:00" data-end="13:00" data-holiday-after="3" title="AML End Sem (10 AM - 1 PM): Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-aml'" style="cursor: pointer;">
                         <div class="endsem-item-left">
                             <span class="endsem-pill">End Sem</span>
                             <span class="hero-timeline-name aml">Advanced Machine Learning</span>
                         </div>
                         <span class="hero-timeline-date aml">18 Dec</span>
                     </div>
-                    <div class="hero-timeline-item" data-date="2026-12-22" title="CGE End Sem: Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-cge'" style="cursor: pointer;">
+                    <div class="hero-timeline-item" data-date="2026-12-22" data-start="14:00" data-end="17:00" title="CGE End Sem (2 PM - 5 PM): Click to view exam blueprint" onclick="window.location.href='evaluation-criteria.html#endsem-cge'" style="cursor: pointer;">
                         <div class="endsem-item-left">
                             <span class="endsem-pill">End Sem</span>
                             <span class="hero-timeline-name other">Corporate Governance &amp; Ethics</span>
@@ -923,10 +948,72 @@
                 }
             }
 
+            function parseExamWindow(item) {
+                const dateStr = item.getAttribute('data-date');
+                if (!dateStr) return { start: new Date(0), end: new Date(0) };
+                const [y, m, d] = dateStr.split('-').map(Number);
+                const [sh, sm] = (item.getAttribute('data-start') || '00:00').split(':').map(Number);
+                const [eh, em] = (item.getAttribute('data-end') || '23:59').split(':').map(Number);
+                return {
+                    start: new Date(y, m - 1, d, sh, sm, 0, 0),
+                    end: new Date(y, m - 1, d, eh, em, 0, 0)
+                };
+            }
+
+            function formatCountdown(ms) {
+                const totalSec = Math.max(0, Math.floor(ms / 1000));
+                const days = Math.floor(totalSec / 86400);
+                const hours = Math.floor((totalSec % 86400) / 3600);
+                const mins = Math.floor((totalSec % 3600) / 60);
+                const secs = totalSec % 60;
+                const hh = String(hours).padStart(2, '0');
+                const mm = String(mins).padStart(2, '0');
+                const ss = String(secs).padStart(2, '0');
+                return days > 0 ? `${days}d ${hh}h ${mm}m ${ss}s` : `${hh}h ${mm}m ${ss}s`;
+            }
+
+            let countdownTimerId = null;
+
+            function tickExamCountdowns() {
+                const now = new Date();
+                let needsRebuild = false;
+
+                document.querySelectorAll('.hero-timeline-item').forEach(item => {
+                    if (item.style.display === 'none') return;
+                    const badge = item.querySelector('.days-remaining-badge');
+                    if (!badge) return;
+
+                    const { start, end } = parseExamWindow(item);
+                    if (now > end) {
+                        needsRebuild = true;
+                        return;
+                    }
+
+                    if (now >= start && now <= end) {
+                        badge.className = 'days-remaining-badge urgent';
+                        badge.textContent = 'Live Now';
+                    } else {
+                        const msLeft = start - now;
+                        const daysLeft = msLeft / 86400000;
+                        if (daysLeft <= 7) {
+                            badge.className = 'days-remaining-badge urgent';
+                        } else if (daysLeft <= 14) {
+                            badge.className = 'days-remaining-badge soon';
+                        } else {
+                            badge.className = 'days-remaining-badge comfortable';
+                        }
+                        badge.textContent = formatCountdown(msLeft);
+                    }
+                });
+
+                if (needsRebuild) {
+                    updateTimeline();
+                }
+            }
+
             // Update dynamic countdown, cyclic sorting, and active highlighting for upcoming contests
             function updateTimeline() {
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
+                const now = new Date();
 
                 const listContainer = document.querySelector('.hero-timeline-list');
                 if (!listContainer) return;
@@ -936,7 +1023,7 @@
 
                 const items = Array.from(listContainer.querySelectorAll('.hero-timeline-item'));
                 let nextUpcoming = null;
-                let minDaysLeft = Infinity;
+                let minMsLeft = Infinity;
 
                 // Clean existing badges and highlights
                 items.forEach(item => {
@@ -944,31 +1031,29 @@
                     item.querySelectorAll('.days-remaining-badge').forEach(b => b.remove());
                 });
 
-                // Calculate diffDays for each item
+                // Calculate start/end timestamps for each item
                 const categorizedItems = items.map(item => {
-                    const dateStr = item.getAttribute('data-date');
-                    const contestDate = dateStr ? new Date(dateStr) : new Date(0);
-                    contestDate.setHours(0, 0, 0, 0);
-                    const diffTime = contestDate - today;
-                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                    return { item, contestDate, diffDays };
+                    const { start, end } = parseExamWindow(item);
+                    const isPast = now > end;
+                    const msLeft = start - now;
+                    return { item, start, end, isPast, msLeft };
                 });
 
-                // Find next upcoming
-                categorizedItems.forEach(({ item, diffDays }) => {
-                    if (diffDays >= 0 && diffDays < minDaysLeft) {
-                        minDaysLeft = diffDays;
-                        nextUpcoming = { item, days: diffDays };
+                // Find next upcoming (or currently live)
+                categorizedItems.forEach(({ item, isPast, msLeft }) => {
+                    if (!isPast && msLeft < minMsLeft) {
+                        minMsLeft = msLeft;
+                        nextUpcoming = item;
                     }
                 });
 
                 // Sort chronologically
-                categorizedItems.sort((a, b) => a.contestDate - b.contestDate);
+                categorizedItems.sort((a, b) => a.start - b.start);
 
                 // Append items in sorted order; inject holiday rows from data-holiday-after attribute
                 let upcomingCount = 0;
-                categorizedItems.forEach(({ item, diffDays }) => {
-                    if (diffDays < 0) {
+                categorizedItems.forEach(({ item, isPast }) => {
+                    if (isPast) {
                         item.style.display = 'none';
                         return;
                     }
@@ -996,32 +1081,25 @@
                     clockEl.textContent = upcomingCount === 0 ? 'No upcoming' : `${upcomingCount} Upcoming`;
                 }
 
-                // Add days-remaining badge to ALL upcoming items; highlight the next one
-                categorizedItems.forEach(({ item, diffDays }) => {
-                    if (diffDays < 0) return;
+                // Create countdown badge for all upcoming items; highlight the next one
+                categorizedItems.forEach(({ item, isPast }) => {
+                    if (isPast) return;
                     const nameSpan = item.querySelector('.hero-timeline-name');
                     if (!nameSpan) return;
 
                     const badge = document.createElement('span');
-                    if (diffDays === 0) {
-                        badge.className = 'days-remaining-badge urgent';
-                        badge.textContent = 'Today';
-                    } else if (diffDays <= 7) {
-                        badge.className = 'days-remaining-badge urgent';
-                        badge.textContent = `${diffDays}d left`;
-                    } else if (diffDays <= 14) {
-                        badge.className = 'days-remaining-badge soon';
-                        badge.textContent = `${diffDays}d left`;
-                    } else {
-                        badge.className = 'days-remaining-badge comfortable';
-                        badge.textContent = `${diffDays}d left`;
-                    }
+                    badge.className = 'days-remaining-badge';
                     nameSpan.appendChild(badge);
 
-                    if (nextUpcoming && item === nextUpcoming.item) {
+                    if (nextUpcoming && item === nextUpcoming) {
                         item.classList.add('upcoming-contest');
                     }
                 });
+
+                tickExamCountdowns();
+                if (!countdownTimerId) {
+                    countdownTimerId = setInterval(tickExamCountdowns, 1000);
+                }
             }
 
             // Initial load & real-time listener
@@ -1031,6 +1109,39 @@
             });
 
             updateTimeline();
+
+            function updatePrepPlan() {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                const rows = Array.from(document.querySelectorAll('.prep-plan-row[data-completion-date]'));
+                let foundActive = false;
+
+                rows.forEach(row => {
+                    row.classList.remove('prep-row-active', 'prep-row-done');
+                    row.querySelectorAll('.prep-active-badge').forEach(b => b.remove());
+
+                    const dateStr = row.getAttribute('data-completion-date');
+                    const [y, m, d] = dateStr.split('-').map(Number);
+                    const targetDate = new Date(y, m - 1, d);
+                    targetDate.setHours(0, 0, 0, 0);
+
+                    if (targetDate < today) {
+                        row.classList.add('prep-row-done');
+                    } else if (!foundActive) {
+                        foundActive = true;
+                        row.classList.add('prep-row-active');
+                        const firstCell = row.querySelector('td');
+                        if (firstCell) {
+                            const badge = document.createElement('span');
+                            badge.className = 'prep-active-badge';
+                            badge.textContent = 'Active';
+                            firstCell.appendChild(badge);
+                        }
+                    }
+                });
+            }
+            updatePrepPlan();
 
             // End-Sem Blueprint tab switching
             document.querySelectorAll('.blueprint-tab').forEach(tab => {

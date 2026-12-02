@@ -102,6 +102,29 @@
     line-height: 1.5;
 }
 
+.prep-plan-row.prep-row-done {
+    opacity: 0.42;
+}
+
+.prep-plan-row.prep-row-active {
+    background: rgba(5, 150, 105, 0.08);
+    box-shadow: inset 3px 0 0 #059669;
+}
+
+.prep-active-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #059669;
+    color: #ffffff;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
 .midsem-blueprint-section {
     padding: 3.5rem 2rem;
     max-width: 1400px;
